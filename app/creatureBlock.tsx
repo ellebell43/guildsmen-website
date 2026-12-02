@@ -1,4 +1,5 @@
 import { creature, action } from "@/util/types";
+import { JSX } from "react/jsx-runtime";
 
 export default function CreatureBlock(props: { creature: creature }) {
   const creature = props.creature;

@@ -55,9 +55,9 @@ export default function Nav(props: { avatarSrc: string, signedIn: boolean }) {
           {/* <Link className={navLinkClass} href="/community" onClick={e => setMenuVisible(false)}>Community</Link> */}
         </nav>
         {/* Profile link */}
-        <Link href={props.signedIn ? "/profile" : "/sign-in"} className="hover:scale-110 flex justify-center items-center">
-          {props.signedIn ? <Image width={24} height={24} src={props.avatarSrc ? props.avatarSrc : "/avatars/user.svg"} alt="" className="rounded-full" /> :
-            <FontAwesomeIcon icon={faUserCircle} className="w-[24px] h-[24px]" />}
+        <Link href={props.signedIn ? "/profile" : "/sign-in"} className="hover:scale-110 flex justify-center items-center lg:mr-6">
+          {props.signedIn ? <Image width={32} height={32} src={props.avatarSrc ? props.avatarSrc : "/avatars/user.svg"} alt="" className="rounded-full" /> :
+            <FontAwesomeIcon icon={faUserCircle} className="w-[32px] h-[32px]" />}
         </Link>
         {/* Theme Switch Button */}
         <button type="button" onClick={e => toggleDarkMode()} className="hover:scale-110 transition-all lg:mr-6 flex items-center">

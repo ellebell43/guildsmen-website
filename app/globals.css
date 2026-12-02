@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
   --text-color: hsl(0, 0%, 0%);
@@ -116,7 +114,7 @@
   }
 
   .dark .button {
-    @apply bg-stone-600 border-stone-500
+    @apply bg-stone-600 border-stone-500 text-stone-100
   }
 
   .dark .button:hover {

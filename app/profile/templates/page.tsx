@@ -1,13 +1,12 @@
 import { Metadata } from "next"
-import { redirect, useParams } from "next/navigation"
+import { redirect } from "next/navigation"
 import TemplatesClient from "./templates-client"
 import { cookies } from "next/headers"
-import { characterTemplate } from "@/util/types"
 
 export const metadata: Metadata = { title: "Guildsmen | My Templates" }
 
 export default async function Templates() {
-  const token = cookies().get("token")
+  const token = (await cookies()).get("token")
   if (!token?.value) {
     redirect("/sign-in?return=/profile/templates")
   } else {

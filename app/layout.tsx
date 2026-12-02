@@ -14,7 +14,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
 
-  const token = cookies().get("token")?.value
+  const token = (await cookies()).get("token")?.value
   let avatarSrc
   const res = await fetch(`${process.env.NEXT_PUBLIC_HOST}/profile/api`, { method: "GET", headers: { token: token ? token : "", getUser: "true" }, credentials: "include", next: { tags: ["layout"] } })
   if (!res.ok) {

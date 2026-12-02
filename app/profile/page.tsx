@@ -7,7 +7,7 @@ import { Metadata } from "next"
 export const metadata: Metadata = { title: "Guildsmen | Profile" }
 
 export default async function Profile() {
-  const token = cookies().get("token")
+  const token = (await cookies()).get("token")
   if (!token?.value) {
     redirect(`${process.env.NEXT_PUBLIC_HOST}/sign-in?return=/profile`)
   } else {

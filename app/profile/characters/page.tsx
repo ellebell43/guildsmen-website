@@ -10,7 +10,7 @@ import { faStar } from "@fortawesome/free-solid-svg-icons"
 export const metadata: Metadata = { title: "Guildsmen | My Characters" }
 
 export default async function Characters() {
-  const token = cookies().get("token")
+  const token = (await cookies()).get("token")
   if (!token?.value) {
     redirect(`${process.env.NEXT_PUBLIC_HOST}/sign-in?return=/profile/characters`)
   } else {
