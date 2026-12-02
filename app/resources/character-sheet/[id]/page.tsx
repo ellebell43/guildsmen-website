@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default async function Page(props: Props) {
-  const token = cookies().get("token")
+  const token = (await cookies()).get("token")
   const res = await fetch(`${process.env.NEXT_PUBLIC_HOST}/resources/character-app/api`, { cache: "no-store", method: "GET", headers: { id: props.params.id, token: token ? token.value : "" }, credentials: "include" })
   if (!res.ok) {
     return <CharacterSheet error="Character not found" />

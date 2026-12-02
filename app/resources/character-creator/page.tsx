@@ -3,12 +3,11 @@ import CharacterForm from "./character-form"
 import { redirect } from "next/navigation"
 import { cookies } from "next/headers"
 import { user } from "@/util/types"
-import getCookieString from "@/util/getCookieString"
 
 export const metadata: Metadata = { title: "Guildsmen | Character Creator" }
 
 export default async function CharacterCreator() {
-  const token = cookies().get("token")
+  const token = (await cookies()).get("token")
   if (!token?.value) {
     redirect(`${process.env.NEXT_PUBLIC_HOST}/sign-in?return=/resources/character-creator`)
   } else {

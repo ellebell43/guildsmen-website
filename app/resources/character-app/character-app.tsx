@@ -154,7 +154,7 @@ export default function CharacterApp(props: { character: Character, isOwner: boo
   return (
     < div className="relative bottom-[30px] min-h-screen lg:pt-10 pt-5" >
       {/* -- DEATH/DYING VIGNETTE -- */}
-      <div className={`${!character.dying && character.harm != 10 ? "hidden" : ""} fixed inset-0 ${character.harm == 10 ? "from-transparent to-stone-800 dark:to-stone-300 via-transparent" : "from-transparent to-red-300 dark:to-red-800 via-transparent"} bg-gradient-radial opacity-50 transition-all`} />
+      <div className={`${character.dying || character.harm == 10 ? "bg-radial" : ""} fixed inset-0 ${character.harm == 10 ? "from-transparent to-stone-800 dark:to-stone-300 via-transparent" : "from-transparent to-red-300 dark:to-red-800 via-transparent"} opacity-50 transition-all`} />
       {/* -- ACTIVE SCREEN -- */}
       {getPage()}
       {/* -- DICE CONTAINER --   */}

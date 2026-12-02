@@ -2,7 +2,7 @@ import Message from "@/util/components/message";
 import Switch from "@/util/components/switch";
 import { Info } from "@/util/input-components/input-elements";
 import { Character, characterTemplate, user } from "@/util/types";
-import { ObjectId } from "mongodb";
+import { ObjectId } from "bson";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";

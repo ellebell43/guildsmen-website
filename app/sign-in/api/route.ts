@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server"
 import { dbClient } from "@/util/dbClient"
 import jwt from "jsonwebtoken"
-import { cookies } from "next/dist/client/components/headers"
+import { cookies } from "next/headers"
+// import { cookies } from "next/dist/client/components/headers"
 
 export async function GET(req: Request) {
   const username = req.headers.get("username")
@@ -14,14 +15,14 @@ export async function GET(req: Request) {
       // Connect to the database and find user via token
       const client = await dbClient()
       const users = client.collection("users")
-      const user = await users.findOne({ token: cookies().get("token")?.value })
+      const user = await users.findOne({ token: (await cookies()).get("token")?.value })
       // If no user is found, return an error message
       if (!user) {
         return NextResponse.json({ message: "No user found with provided token" }, { status: 404 })
       }
       // Otherwise, return user data and refresh the age of the token to keep the user signed in up for up to a week of inactivity
       const res = NextResponse.json({ user })
-      res.cookies.set({ name: "token", value: cookies().get("token")?.value || "", maxAge: 60 * 60 * 24 * 7 })
+      res.cookies.set({ name: "token", value: (await cookies()).get("token")?.value || "", maxAge: 60 * 60 * 24 * 7 })
       return res
     } catch (err) {
       return NextResponse.json({ message: JSON.stringify(err) }, { status: 500 })
